@@ -1,6 +1,33 @@
-while true do
-    wait(300) -- every 5 minutes
-    game:GetService("VirtualInputManager"):SendKeyEvent(true, "W", false, game)
-    wait(0.1)
-    game:GetService("VirtualInputManager"):SendKeyEvent(false, "W", false, game)
-end
+-- Anti-AFK Script (Low Lag + Display)
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local VirtualInputManager = game:GetService("VirtualInputManager")
+
+-- UI Setup
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "AntiAFKGui"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local label = Instance.new("TextLabel")
+label.Name = "AntiAFKStatus"
+label.Size = UDim2.new(0, 120, 0, 20)
+label.Position = UDim2.new(1, -130, 1, -30) -- bottom-right corner
+label.BackgroundTransparency = 0.5
+label.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+label.Text = "Anti-AFK: ON"
+label.TextColor3 = Color3.fromRGB(0, 255, 0)
+label.Font = Enum.Font.FredokaOne
+label.TextScaled = true
+label.Parent = screenGui
+
+-- Anti-AFK Loop
+task.spawn(function()
+	while true do
+		wait(300) -- Every 5 minutes
+		VirtualInputManager:SendKeyEvent(true, "W", false, game)
+		wait(0.1)
+		VirtualInputManager:SendKeyEvent(false, "W", false, game)
+	end
+end)
+
